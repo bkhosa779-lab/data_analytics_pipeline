@@ -14,17 +14,17 @@ logger = logging.getLogger(__name__)
 def track_function_time(func):
     @wraps(func)
     def wrapper(*args, **kwargs):
-        step_name = func.__name__
-        start_time = time.perf_counter()
-        logger.info("Starting %s", step_name)
+       step_name = func.__name__
+       start_time = time.perf_counter()
+       logger.info("Starting %s", step_name)
 
-        try:
+       try:
             result  = func(*args, **kwargs)
-        except Exception:
+       except Exception:
             logger.exception("Failed %s", step_name)
             raise
-        elapsed = time.perf_counter() - start_time
-        logger.info("Finished %s in %.2f seconds", step_name, elapsed)
-        return result
+       elapsed = time.perf_counter() - start_time  
+       logger.info("Finished %s in %.2f seconds", step_name, elapsed)
+       return result
 
     return wrapper
