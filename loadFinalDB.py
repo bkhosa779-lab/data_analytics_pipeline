@@ -1,6 +1,7 @@
 import pandas as pd
 from cleanFile import clean_file
 import numpy as np
+import sqlalchemy
 
 #STEP 1: LOAD DATA
 #READ cleaned dataset INTO dataframe
@@ -43,11 +44,17 @@ def loaded_file(loadedDB):
 #USE .to_parquet()
 #ELSE IF sql:
 #USE .to_sql()
+  destination = "C:/Users/bkhosa/Documents/"
+  file_name = "fileDB"
+  mode  = "w"
+  if export_format == "csv":
+     loaded.to_csv(fileDb)
+  
     
-    # STEP 5: VERIFY EXPORT
-    #CHECK if exported file exists
-    #LOAD exported file again
-    #COMPARE original and exported data
+# STEP 5: VERIFY EXPORT
+#CHECK if exported file exists
+#LOAD exported file again
+#COMPARE original and exported data
 
     # STEP 6: CONNECT TO BI TOOL
     #IF Power bi:
