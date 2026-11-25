@@ -32,6 +32,7 @@ def loaded_file(loadedDB):
        loadedDB.to_sql("exported_data", con=sqlalchemy.create_engine('sqlite:///exported_data.db'), if_exists='replace', index=False)
   else:
        raise ValueError("Unsupported export format.")
+  
 #STEP 4: EXPORT DATA
 #SPECIFY destination file path
 #SPECIFY file name
@@ -42,7 +43,7 @@ def loaded_file(loadedDB):
 #USE .to_parquet()
 #ELSE IF sql:
 #USE .to_sql()
-
+    
     # STEP 5: VERIFY EXPORT
     #CHECK if exported file exists
     #LOAD exported file again
